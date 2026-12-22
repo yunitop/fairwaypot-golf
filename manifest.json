@@ -1,0 +1,22 @@
+{
+  "name": "FairwayPot — Golf Scorecard & Side Games",
+  "short_name": "FairwayPot",
+  "description": "18-hole golf scorecard with automatic skins, stroke bet, OB/hazard and birdie settlement.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en",
+  "background_color": "#F8FAF8",
+  "theme_color": "#0F5132",
+  "categories": ["sports", "utilities", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Round scorecard", "url": "/?tab=round", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Side Games", "url": "/?tab=games", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

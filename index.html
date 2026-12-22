@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FairwayPot — Golf Scorecard, Skins &amp; Side Game Settlement</title>
+  <meta name="description" content="Free 18-hole golf scorecard with automatic settlement for skins, stroke bet, OB/hazard penalties, birdie and eagle bonuses, double-up and nearest/longest. Works offline on your phone.">
+  <meta name="theme-color" content="#0F5132">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FairwayPot">
+  <meta property="og:title" content="FairwayPot — Golf Scorecard &amp; Side Game Settlement">
+  <meta property="og:description" content="Enter 18 holes once — skins, stroke bet, OB/hazard and birdie bonuses settle themselves to zero.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fairwaypot-golf.vercel.app/">
+  <meta property="og:image" content="https://fairwaypot-golf.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://fairwaypot-golf.vercel.app/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    try {
+      var s = JSON.parse(localStorage.getItem('fairwaypot.v1') || 'null');
+      var th = (s && s.theme) || 'system';
+      document.documentElement.dataset.theme = (th === 'dark' || (th === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? 'dark' : 'light';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <header id="topbar" class="topbar"></header>
+  <nav id="tabs" class="tabs" aria-label="Sections"></nav>
+  <main id="view" class="view"></main>
+  <nav id="tabbar" class="tabbar" aria-label="Sections"></nav>
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px;font-family:sans-serif">FairwayPot needs JavaScript to run.</p></noscript>
+  <script src="/config.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
