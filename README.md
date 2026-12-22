@@ -62,14 +62,15 @@ Defaults: stroke 1×, skins 2×, OB 1× (pot), hazard 1× (pot), birdie 1×, eag
 
 ## PWA
 
-- `manifest.json` (standalone, theme `#0F5132`, 192/512/maskable icons, shortcuts) + `sw.js` (precached shell, network-first for pages, cache-first for assets) + `apple-touch-icon`.
+- `manifest.json` (standalone, theme `#FFFCF2`, 192/512/maskable icons, shortcuts) + `sw.js` (precached shell, cache-first assets; cache bumped to `fairwaypot-v2`, network-first for pages) + `apple-touch-icon`.
 - Works offline after the first load; installable via "Add to Home Screen" (iOS) / "Install app" (Android/Chrome). Ready to be wrapped as a Play Store TWA later.
 
 ## Project structure
 
 ```
 index.html          App shell (EN meta, manifest, inline theme bootstrap)
-styles.css          Green & white clubhouse theme, light + dark, mobile-first (≥960px desktop)
+styles.css          RALLY-family redesign — warm paper #FFFCF2, ink #252422 rules, Archivo 900 condensed type,
+                    fairway emerald #0E7A45 accent, light + dark, mobile-first (≥960px desktop)
 config.js           Runtime placeholders: PRO_CHECKOUT_URL, ADS
 js/engine.js        Pure settlement engine (no DOM) — handicaps, skins, double-up, OB/hazard, min transfers
 js/i18n.js          EN / KO / JA / ZH-TW / VI strings + currency formatting

@@ -24,8 +24,25 @@ const uid = () => 'r' + Date.now().toString(36) + Math.random().toString(36).sli
 const todayIso = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const deep = o => JSON.parse(JSON.stringify(o));
 
-const LOGO = '<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="13" fill="#D97706"/><path d="M1 14c0-7.2 5.8-13 13-13h20c7.2 0 13 5.8 13 13v10H1z" fill="#F0A22E" opacity=".6"/><path d="M15 38V11" stroke="#0B3B24" stroke-width="3.4" stroke-linecap="round"/><path d="M15 11l19 7.5L15 26z" fill="#0F5132"/><ellipse cx="26" cy="38" rx="13" ry="3.2" fill="#0B3B24"/><circle cx="32" cy="33" r="4" fill="#fff"/></svg>';
-const GEAR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+/* RALLY-family mark: ink tile + condensed Archivo initial, emerald ball square */
+const LOGO = '<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#252422"/><text x="20" y="37" text-anchor="middle" font-family="Archivo,Pretendard,Helvetica,Arial,sans-serif" font-weight="900" font-size="36" style="font-stretch:66%;letter-spacing:-.04em" fill="#FFFCF2">F</text><rect x="32" y="31" width="8" height="8" fill="#0E7A45"/></svg>';
+const GEAR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 7h16M4 17h16"/><rect x="14" y="4" width="5" height="6" style="fill:var(--bg)"/><rect x="5" y="14" width="5" height="6" style="fill:var(--bg)"/></svg>';
+
+const ico = d => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICO = {
+  round: ico('<path d="M6 21V4"/><path d="M6 4l12 4.5L6 13"/><path d="M3 21h9"/>'),
+  games: ico('<path d="M4 8h15"/><path d="M15 4l4 4-4 4"/><path d="M20 16H5"/><path d="M9 12l-4 4 4 4"/>'),
+  share: ico('<rect x="4" y="4" width="16" height="16"/><path d="M12 16V8"/><path d="M8.5 11.5L12 8l3.5 3.5"/>'),
+  history: ico('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>'),
+  users: ico('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3.2 3.2 0 0 1 0 6"/><path d="M17.5 14.4c2 .8 3.5 2.8 3.5 5.6"/>'),
+  plus: ico('<path d="M12 5v14M5 12h14"/>'),
+  prev: ico('<path d="M15 4l-8 8 8 8"/>'),
+  next: ico('<path d="M9 4l8 8-8 8"/>'),
+  lock: ico('<rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  coin: ico('<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h5M9.5 13.5h5"/>'),
+  down: ico('<path d="M12 4v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/>'),
+  copy: ico('<rect x="8" y="8" width="12" height="12"/><path d="M16 8V5H4v12h4"/>'),
+};
 
 /* ───────────────────────── state ───────────────────────── */
 function samplePlayers() {
@@ -131,7 +148,7 @@ function applyTheme() {
   const dark = app.theme === 'dark' || (app.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   const m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.setAttribute('content', dark ? '#0B1510' : '#0F5132');
+  if (m) m.setAttribute('content', dark ? '#1B1917' : '#FFFCF2');
 }
 
 /* ───────────────────────── score/round helpers ───────────────────────── */
@@ -408,10 +425,10 @@ function scheduleShareDraw() {
 
 /* ───────────────────────── render: chrome ───────────────────────── */
 const TABS = [
-  { id: 'round', icon: '⛳', key: 'tab_round' },
-  { id: 'games', icon: '💸', key: 'tab_games' },
-  { id: 'share', icon: '📸', key: 'tab_share' },
-  { id: 'history', icon: '📜', key: 'tab_history' },
+  { id: 'round', ico: ICO.round, key: 'tab_round' },
+  { id: 'games', ico: ICO.games, key: 'tab_games' },
+  { id: 'share', ico: ICO.share, key: 'tab_share' },
+  { id: 'history', ico: ICO.history, key: 'tab_history' },
 ];
 
 function renderChrome() {
@@ -430,7 +447,7 @@ function renderChrome() {
   </div>`;
 
   const tabsHtml = TABS.map(x =>
-    `<button type="button" class="tab ${ui.tab === x.id ? 'active' : ''}" data-action="tab" data-tab="${x.id}" aria-current="${ui.tab === x.id ? 'page' : 'false'}"><span class="tab-ic" aria-hidden="true">${x.icon}</span><span>${esc(t(x.key))}</span></button>`).join('');
+    `<button type="button" class="tab ${ui.tab === x.id ? 'active' : ''}" data-action="tab" data-tab="${x.id}" aria-current="${ui.tab === x.id ? 'page' : 'false'}"><span class="tab-ic" aria-hidden="true">${x.ico}</span><span>${esc(t(x.key))}</span></button>`).join('');
   document.getElementById('tabs').innerHTML = tabsHtml;
   document.getElementById('tabbar').innerHTML = tabsHtml;
 }
@@ -468,7 +485,7 @@ function renderRound() {
         <div class="stepper">
           <button type="button" class="step-btn" data-action="score-minus" data-pid="${esc(p.id)}" aria-label="${esc(t('score_minus'))} ${esc(p.name)}">−</button>
           <div class="score-val" aria-live="polite">${sc.strokes || '–'}${netSmall}</div>
-          <button type="button" class="step-btn" data-action="score-plus" data-pid="${esc(p.id)}" aria-label="${esc(t('score_plus'))} ${esc(p.name)}">+</button>
+          <button type="button" class="step-btn plus" data-action="score-plus" data-pid="${esc(p.id)}" aria-label="${esc(t('score_plus'))} ${esc(p.name)}">+</button>
         </div>
       </div>
       <div class="badges">
@@ -536,15 +553,15 @@ function renderRound() {
         <div class="rh-meta"><span class="rh-stat">${esc(t('holes_scored', { n: completeCount }))}</span><span class="chip ${r.games.handicapScoring ? 'chip-net' : ''}">${esc(t(r.games.handicapScoring ? 'live_net' : 'live_gross'))}</span></div>
       </div>
       <div class="round-actions">
-        <button type="button" class="btn ghost" data-action="open-players">👥 ${esc(t('players_btn'))}</button>
-        <button type="button" class="btn ghost" data-action="new-round">＋ ${esc(t('new_round'))}</button>
+        <button type="button" class="btn ghost" data-action="open-players">${ICO.users} ${esc(t('players_btn'))}</button>
+        <button type="button" class="btn ghost" data-action="new-round">${ICO.plus} ${esc(t('new_round'))}</button>
       </div>
     </div>
 
     <div class="round-grid">
       <div class="card hole-card">
         <div class="hole-top">
-          <button type="button" class="icon-btn" data-action="hole-prev" aria-label="${esc(t('prev_hole'))}" ${h <= 1 ? 'disabled' : ''}>‹</button>
+          <button type="button" class="icon-btn" data-action="hole-prev" aria-label="${esc(t('prev_hole'))}" ${h <= 1 ? 'disabled' : ''}>${ICO.prev}</button>
           <div class="hole-title">
             <div class="eyebrow">${esc(t('hole_of', { n: h }))}</div>
             <div class="hole-num">${h}</div>
@@ -553,13 +570,13 @@ function renderRound() {
               ${[3, 4, 5].map(n => `<button type="button" class="par-btn ${par === n ? 'active' : ''}" data-action="set-par" data-par="${n}" aria-pressed="${par === n}" aria-label="${esc(t('par_aria', { n }))}">${n}</button>`).join('')}
             </div>
           </div>
-          <button type="button" class="icon-btn" data-action="hole-next" aria-label="${esc(t('next_hole'))}" ${h >= HOLE_COUNT ? 'disabled' : ''}>›</button>
+          <button type="button" class="icon-btn" data-action="hole-next" aria-label="${esc(t('next_hole'))}" ${h >= HOLE_COUNT ? 'disabled' : ''}>${ICO.next}</button>
         </div>
         <div class="hole-dots" role="group" aria-label="${esc(t('hole_of', { n: h }))}">${dots}</div>
         <div class="players-scores">${rows}</div>
         <p class="hint">${esc(t('tap_hint'))}</p>
         ${h < HOLE_COUNT
-          ? `<button type="button" class="btn primary next-hole" data-action="hole-next">${esc(t('next_hole'))} →</button>`
+          ? `<button type="button" class="btn go next-hole" data-action="hole-next">${esc(t('next_hole'))} →</button>`
           : `<button type="button" class="btn next-hole" data-action="hole-prev">← ${esc(t('prev_hole'))}</button>`}
       </div>
 
@@ -674,7 +691,7 @@ function renderGames() {
       : `<p class="all-square">${esc(t('all_square'))}</p>`;
 
     const potLine = st.pot.total > 0
-      ? `<div class="pot-line">🪙 ${esc(st.pot.winners.length === 1
+      ? `<div class="pot-line">${ICO.coin} ${esc(st.pot.winners.length === 1
           ? t('pot_line', { v: fmtMoney(st.pot.total, cur), winner: nameOf(r, st.pot.winners[0]) })
           : t('pot_split', { v: fmtMoney(st.pot.total, cur), n: st.pot.winners.length }))}</div>`
       : '';
@@ -734,8 +751,8 @@ function renderShare() {
       <div class="card share-actions">
         <h2>${esc(t('share_title'))}</h2>
         <p class="sub">${esc(t('share_note'))}</p>
-        <button type="button" class="btn primary" data-action="download-png">⬇︎ ${esc(t('download_png'))}</button>
-        <button type="button" class="btn" data-action="copy-text">⧉ ${esc(t('copy_text'))}</button>
+        <button type="button" class="btn go" data-action="download-png">${ICO.down} ${esc(t('download_png'))}</button>
+        <button type="button" class="btn" data-action="copy-text">${ICO.copy} ${esc(t('copy_text'))}</button>
         ${!vm.played ? `<p class="empty">${esc(t('share_empty'))}</p>` : ''}
         <details class="text-preview"><summary>${esc(t('copy_text'))}</summary><pre id="share-text">${esc(text)}</pre></details>
       </div>
@@ -811,7 +828,7 @@ function renderHistory() {
           <p class="hint">${esc(t('pro_note'))}</p>
         </div>
         <div class="card privacy-card">
-          <p>🔒 ${esc(t('privacy_note'))}</p>
+          <p>${ICO.lock} <span>${esc(t('privacy_note'))}</span></p>
         </div>
         ${adSlot}
       </div>

@@ -1,8 +1,9 @@
 /* FairwayPot service worker — offline-ready shell, network-first for pages. */
-const CACHE = 'fairwaypot-v1';
+const CACHE = 'fairwaypot-v2';
 const ASSETS = [
   '/', '/index.html', '/styles.css', '/config.js', '/manifest.json', '/favicon.svg',
-  '/fonts/fonts.css', '/fonts/Inter-400-normal.woff2', '/fonts/Pretendard-Regular.otf', '/fonts/Pretendard-Bold.otf',
+  '/fonts/fonts.css', '/fonts/Archivo-var-latin.woff2', '/fonts/Archivo-var-latin-ext.woff2', '/fonts/Archivo-var-vietnamese.woff2',
+  '/fonts/Pretendard-Regular.otf', '/fonts/Pretendard-Bold.otf',
   '/js/app.js', '/js/engine.js', '/js/i18n.js', '/js/card.js',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png',
 ];
