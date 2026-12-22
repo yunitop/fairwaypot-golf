@@ -9,16 +9,16 @@ A global-first **golf scorecard + automatic skins / stroke-bet / OB settlement P
 
 ## Features
 
-### 1. ⛳ Round — 18-hole scorecard
+### 1. ⛳ 1. Scores — 18-hole scorecard
 - 2–4 players with name + course handicap (4 sample players are preloaded; one-tap **Load 4 sample players** / **Clear all scores**).
 - Per-hole Par selector (3 / 4 / 5), hole chips 1–18, big one-hand **− / +** steppers (54 px).
-- One-tap badges per player: **OB, Hazard, Birdie, Eagle, Nearest, Longest**.
+- Per-player **+ Events** toggle opens **OB, Hazard, Birdie, Eagle, Nearest, Longest** chips (active ones stay visible as small chips).
   - Birdie/Eagle light up automatically from the (net) score; tapping them sets the score to par−1 / par−2 (tap again to return to par).
   - OB / Hazard are per-hole flags; Nearest / Longest are single winners per hole.
 - Live **OUT (1–9) · IN (10–18) · TOT · +/− · NET** summary and a hole-by-hole grid, all recalculated instantly.
 - Handicaps: course handicap strokes are received on holes by the default stroke index (`7,13,5,15,9,3,17,11,1, 8,14,6,16,10,4,18,12,2`). **Handicap scoring (net)** can be toggled in Settings — when on, every badge and game uses the net score; when off, gross.
 
-### 2. 💸 Side Games — auto settlement
+### 2. 📖 2. Rules — side games in plain words & auto settlement
 Every game below is **zero-sum**, so the balances always add to exactly zero (verified in unit tests and fuzzing). Side games settle only on **complete holes** (every player has a score), in hole order.
 
 | Game | Rule |
@@ -45,7 +45,10 @@ Default stakes in the currency's base unit (`base` column):
 
 Defaults: stroke 1×, skins 2×, OB 1× (pot), hazard 1× (pot), birdie 1×, eagle 3×, nearest 1×, longest 1×, double-up on with all four triggers.
 
-### 3. 📸 Share Card
+### 3. 💸 3. Settle — who pays whom + share card
+- The charcoal **Who pays whom** banner sits first: minimum transfers, pot line, `Balanced · Σ $0` pill, then the leaderboard (leader = charcoal banner) and the share card.
+
+### 📸 Share Card (inside 3. Settle)
 - Crisp **9:16 (1080×1920)** and **1:1 (1080×1080)** result card drawn on Canvas: FairwayPot header + date, leaderboard (rank medal, name, to-par pill, score, net/HCP, signed balance), **Settle up** transfers with the minimum-transfer list, watermark and footer URL.
 - **Download PNG** (real PNG download) and **Copy summary** (text summary; uses a synchronous `execCommand('copy')` fallback plus the async Clipboard API).
 
@@ -62,15 +65,15 @@ Defaults: stroke 1×, skins 2×, OB 1× (pot), hazard 1× (pot), birdie 1×, eag
 
 ## PWA
 
-- `manifest.json` (standalone, theme `#FFFCF2`, 192/512/maskable icons, shortcuts) + `sw.js` (precached shell, cache-first assets; cache bumped to `fairwaypot-v2`, network-first for pages) + `apple-touch-icon`.
+- `manifest.json` (standalone, theme `#F5F7F6`, 192/512/maskable icons, shortcuts) + `sw.js` (precached shell, cache-first assets; cache bumped to `fairwaypot-v3`, network-first for pages) + `apple-touch-icon`.
 - Works offline after the first load; installable via "Add to Home Screen" (iOS) / "Install app" (Android/Chrome). Ready to be wrapped as a Play Store TWA later.
 
 ## Project structure
 
 ```
 index.html          App shell (EN meta, manifest, inline theme bootstrap)
-styles.css          RALLY-family redesign — warm paper #FFFCF2, ink #252422 rules, Archivo 900 condensed type,
-                    fairway emerald #0E7A45 accent, light + dark, mobile-first (≥960px desktop)
+styles.css          v3 premium light redesign — #F5F7F6 canvas, white 24px cards, charcoal #1E242B tiles,
+                    cool-gray #EEF1F3 tiles, vivid fairway green #18A957, Inter tabular numerals, light + dark
 config.js           Runtime placeholders: PRO_CHECKOUT_URL, ADS
 js/engine.js        Pure settlement engine (no DOM) — handicaps, skins, double-up, OB/hazard, min transfers
 js/i18n.js          EN / KO / JA / ZH-TW / VI strings + currency formatting
@@ -86,8 +89,8 @@ tests/engine.test.mjs   26 node:test unit tests (incl. fuzz + brute-force optima
 ```bash
 npm test                 # 26 unit tests (node:test) — settlement engine
 npm run serve            # python3 -m http.server 4173 → http://localhost:4173
-# Browser E2E (Playwright): work/fairwaypot-e2e.mjs (local, in-process server)
-FP_URL=https://fairwaypot-golf.vercel.app/ node work/fairwaypot-e2e.mjs   # live run
+# Browser E2E (Playwright): work/fairwaypot-v3-e2e.mjs (local, in-process server)
+FP_URL=https://fairwaypot-golf.vercel.app/ node work/fairwaypot-v3-e2e.mjs   # live run
 ```
 
 The E2E drives the real UI at 390×844 and 1280×800 from a Korean-locale browser: first visit must be EN + `$` with zero Hangul, enters all 18 holes by clicking, compares the settlement with the engine, checks min-transfer sums equal zero, downloads the PNG card, switches to KO (currency → KRW, ×1000 stakes), tests players/settings/history/reset, and asserts zero horizontal overflow and zero console errors.

@@ -24,24 +24,125 @@ const uid = () => 'r' + Date.now().toString(36) + Math.random().toString(36).sli
 const todayIso = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const deep = o => JSON.parse(JSON.stringify(o));
 
-/* RALLY-family mark: ink tile + condensed Archivo initial, emerald ball square */
-const LOGO = '<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#252422"/><text x="20" y="37" text-anchor="middle" font-family="Archivo,Pretendard,Helvetica,Arial,sans-serif" font-weight="900" font-size="36" style="font-stretch:66%;letter-spacing:-.04em" fill="#FFFCF2">F</text><rect x="32" y="31" width="8" height="8" fill="#0E7A45"/></svg>';
-const GEAR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 7h16M4 17h16"/><rect x="14" y="4" width="5" height="6" style="fill:var(--bg)"/><rect x="5" y="14" width="5" height="6" style="fill:var(--bg)"/></svg>';
+/* v3 mark: round emerald badge, white flag pin, champagne-gold pennant, white ball */
+const LOGO = '<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="fplogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2AA06A"/><stop offset="1" stop-color="#0B5D3B"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="url(#fplogo)"/><path d="M19 36V13" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M19.6 13.2l12.4 4.6-12.4 4.6z" fill="#E7C878"/><path d="M12.5 36.5c3.4-1.6 7.4-1.6 11 0" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".5"/><circle cx="33.5" cy="32.5" r="3.1" fill="#fff"/></svg>';
+const GEAR = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h9M18 8h2M4 16h2M11 16h9"/><circle cx="15.5" cy="8" r="2.4"/><circle cx="8.5" cy="16" r="2.4"/></svg>';
 
 const ico = d => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const ICO = {
-  round: ico('<path d="M6 21V4"/><path d="M6 4l12 4.5L6 13"/><path d="M3 21h9"/>'),
-  games: ico('<path d="M4 8h15"/><path d="M15 4l4 4-4 4"/><path d="M20 16H5"/><path d="M9 12l-4 4 4 4"/>'),
-  share: ico('<rect x="4" y="4" width="16" height="16"/><path d="M12 16V8"/><path d="M8.5 11.5L12 8l3.5 3.5"/>'),
-  history: ico('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>'),
+  round: ico('<path d="M6 21V4"/><path d="M6 4.5l12 4.5-12 4.5"/><path d="M3.5 21h9"/>'),
+  games: ico('<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8.5h6M9 12.5h6M9 16.5h3.5"/>'),
+  share: ico('<path d="M4 8h15"/><path d="M15 4l4 4-4 4"/><path d="M20 16H5"/><path d="M9 12l-4 4 4 4"/>'),
+  history: ico('<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>'),
   users: ico('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3.2 3.2 0 0 1 0 6"/><path d="M17.5 14.4c2 .8 3.5 2.8 3.5 5.6"/>'),
   plus: ico('<path d="M12 5v14M5 12h14"/>'),
   prev: ico('<path d="M15 4l-8 8 8 8"/>'),
   next: ico('<path d="M9 4l8 8-8 8"/>'),
-  lock: ico('<rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  lock: ico('<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
   coin: ico('<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h5M9.5 13.5h5"/>'),
   down: ico('<path d="M12 4v12"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/>'),
-  copy: ico('<rect x="8" y="8" width="12" height="12"/><path d="M16 8V5H4v12h4"/>'),
+  copy: ico('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3H5.5A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/>'),
+};
+
+/* ───────────────────────── v3 UI microcopy (UI layer only — i18n.js untouched) ───────────────────────── */
+const UX = {
+  en: {
+    tab_round: '1. Scores', tab_games: '2. Rules', tab_share: '3. Settle', tab_history: 'History',
+    hole_fmt: 'Hole {n}', hole_word: 'HOLE', tip_label: 'Tip', hero_sub: 'Tap − / + each hole. Auto-calculates who pays whom.',
+    events_closed: 'Events', events_open: 'Events',
+    rules_title: 'Side games, in plain words', rules_sub: 'Turn a game on and set the stake — FairwayPot settles it for you.',
+    gloss_net_t: 'Net Play', gloss_net_d: 'Net = strokes minus your handicap. Lower is better.',
+    gloss_hcp_t: 'HCP (Handicap)', gloss_hcp_d: 'Gives you free strokes on the hardest holes.',
+    gloss_skins_t: 'Skins', gloss_skins_d: 'Lowest score wins the hole pot. Ties carry over.',
+    gloss_carry_t: 'Carryover', gloss_carry_d: 'A tied hole rolls its pot into the next hole.',
+    gloss_double_t: 'Double-up (Press)', gloss_double_d: 'After a big score, the next hole is worth 2×.',
+    gloss_pen_t: 'OB / Hazard', gloss_pen_d: 'Out of bounds or water costs the stake.',
+    next_settle: '3. Settle — who pays whom',
+    who_title: 'Who pays whom', who_sub: 'Send these — the pot balances to zero.', who_badge: 'Min transfers',
+    leader_tag: 'Leader', leaderboard: 'Final leaderboard',
+    share_sec: 'Share the card', share_sec_sub: 'Save a 9:16 or 1:1 result card for the group chat.',
+    hcp_easy: 'HCP = free strokes on the hardest holes.', rules_net_easy: 'Counts handicap strokes, like a real net round.',
+    step_scores: '1. Scores', step_rules: '2. Rules', step_settle: '3. Settle',
+  },
+  ko: {
+    tab_round: '1. 점수', tab_games: '2. 내기', tab_share: '3. 정산', tab_history: '기록',
+    hole_fmt: '{n}번 홀', hole_word: '홀', tip_label: '팁', hero_sub: '홀마다 − / + 를 누르세요. 누가 누구에게 내는지 자동 계산.',
+    events_closed: '이벤트', events_open: '이벤트',
+    rules_title: '내기 규칙, 쉬운 말로', rules_sub: '내기를 켜고 판돈만 정하면 정산은 자동이에요.',
+    gloss_net_t: '넷 플레이', gloss_net_d: '넷 = 타수 − 핸디캡. 낮을수록 좋아요.',
+    gloss_hcp_t: 'HCP (핸디캡)', gloss_hcp_d: '어려운 홀에서 핸디캡만큼 타수를 깎아줘요.',
+    gloss_skins_t: '스킨스', gloss_skins_d: '홀 최저타가 판돈을 가져가요. 동타면 다음 홀로.',
+    gloss_carry_t: '이월', gloss_carry_d: '동타로 비긴 홀의 판돈은 다음 홀로 넘어가요.',
+    gloss_double_t: '배판 (더블)', gloss_double_d: '큰 점수가 나오면 다음 홀 판돈이 2배예요.',
+    gloss_pen_t: 'OB / 해저드', gloss_pen_d: 'OB나 물에 빠지면 정해진 벌금을 내요.',
+    next_settle: '3. 정산 — 누가 누구에게',
+    who_title: '누가 누구에게', who_sub: '아래대로 송금하면 정산 끝이에요.', who_badge: '최소 송금',
+    leader_tag: '1위', leaderboard: '최종 순위',
+    share_sec: '결과 카드 공유', share_sec_sub: '단톡방에 올릴 9:16 · 1:1 결과 카드를 저장하세요.',
+    hcp_easy: 'HCP = 어려운 홀에서 공짜로 받는 타수.', rules_net_easy: '핸디캡을 반영해 넷 스코어로 계산해요.',
+    step_scores: '1. 점수', step_rules: '2. 내기', step_settle: '3. 정산',
+  },
+  ja: {
+    tab_round: '1. スコア', tab_games: '2. ルール', tab_share: '3. 精算', tab_history: '履歴',
+    hole_fmt: 'ホール {n}', hole_word: 'ホール', tip_label: 'ヒント', hero_sub: '各ホールで − / + をタップ。誰が誰に払うか自動計算。',
+    events_closed: 'イベント', events_open: 'イベント',
+    rules_title: 'サイドゲームをやさしく解説', rules_sub: 'ゲームをONにして金額を決めるだけ。精算は自動です。',
+    gloss_net_t: 'ネットプレー', gloss_net_d: 'ネット = 打数 − ハンディ。少ないほど良い。',
+    gloss_hcp_t: 'HCP（ハンディ）', gloss_hcp_d: '難しいホールで無料の打数をもらえます。',
+    gloss_skins_t: 'スキンズ', gloss_skins_d: 'そのホールの最少打数が賞金を獲得。同打数は次へ。',
+    gloss_carry_t: 'キャリーオーバー', gloss_carry_d: '同打数で分けたホールの賞金は次のホールに持ち越し。',
+    gloss_double_t: 'ダブルアップ（プレス）', gloss_double_d: '大きなスコアが出たら次のホールは2倍。',
+    gloss_pen_t: 'OB / ハザード', gloss_pen_d: 'OBや水に入ると設定したペナルティを支払います。',
+    next_settle: '3. 精算 — 誰が誰に払うか',
+    who_title: '誰が誰に払うか', who_sub: 'この通り送金すれば精算完了。', who_badge: '最少送金',
+    leader_tag: '1位', leaderboard: '最終順位',
+    share_sec: 'カードをシェア', share_sec_sub: '9:16・1:1の結果カードを保存して送りましょう。',
+    hcp_easy: 'HCP = 難しいホールで無料でもらえる打数。', rules_net_easy: 'ハンディを反映したネット打数で計算します。',
+    step_scores: '1. スコア', step_rules: '2. ルール', step_settle: '3. 精算',
+  },
+  zh: {
+    tab_round: '1. 計分', tab_games: '2. 規則', tab_share: '3. 結算', tab_history: '紀錄',
+    hole_fmt: '第 {n} 洞', hole_word: '洞', tip_label: '提示', hero_sub: '每洞點 − / + 輸入桿數，自動算出誰付給誰。',
+    events_closed: '事件', events_open: '事件',
+    rules_title: '副盤規則，白話說明', rules_sub: '開啟遊戲並設定賭注，結算自動完成。',
+    gloss_net_t: '淨桿計分', gloss_net_d: '淨桿 = 桿數 − 差點，越低越好。',
+    gloss_hcp_t: 'HCP（差點）', gloss_hcp_d: '在較難的球洞給你免費桿數。',
+    gloss_skins_t: 'Skins 逐洞賞', gloss_skins_d: '該洞最低桿數獨得獎金，平手則順延。',
+    gloss_carry_t: '累積（Carryover）', gloss_carry_d: '平手的球洞獎金累積到下一洞。',
+    gloss_double_t: '加倍（Double-up）', gloss_double_d: '出現大桿數後，下一洞獎金 2 倍。',
+    gloss_pen_t: 'OB / 障礙', gloss_pen_d: '出界或下水須支付設定罰金。',
+    next_settle: '3. 結算 — 誰付給誰',
+    who_title: '誰付給誰', who_sub: '照這樣轉帳，結算完成。', who_badge: '最少轉帳',
+    leader_tag: '第1名', leaderboard: '最終排名',
+    share_sec: '分享結果卡', share_sec_sub: '儲存 9:16 或 1:1 結果卡分享到群組。',
+    hcp_easy: 'HCP = 在較難球洞免費獲得的桿數。', rules_net_easy: '以扣除差點後的淨桿計算。',
+    step_scores: '1. 計分', step_rules: '2. 規則', step_settle: '3. 結算',
+  },
+  vi: {
+    tab_round: '1. Điểm', tab_games: '2. Luật', tab_share: '3. Quyết toán', tab_history: 'Lịch sử',
+    hole_fmt: 'Hố {n}', hole_word: 'HỐ', tip_label: 'Mẹo', hero_sub: 'Nhấn − / + mỗi hố. Tự tính ai trả cho ai.',
+    events_closed: 'Sự kiện', events_open: 'Sự kiện',
+    rules_title: 'Luật cược phụ, nói đơn giản', rules_sub: 'Bật cược, đặt mức — FairwayPot tự quyết toán.',
+    gloss_net_t: 'Chơi net', gloss_net_d: 'Net = số gậy − điểm chấp. Càng thấp càng hay.',
+    gloss_hcp_t: 'HCP (Điểm chấp)', gloss_hcp_d: 'Được trừ gậy miễn phí ở hố khó.',
+    gloss_skins_t: 'Skins', gloss_skins_d: 'Điểm thấp nhất hố thắng tiền hố đó. Hòa thì dồn hố sau.',
+    gloss_carry_t: 'Dồn (Carryover)', gloss_carry_d: 'Hố hòa sẽ dồn tiền sang hố tiếp theo.',
+    gloss_double_t: 'Nhân đôi (Press)', gloss_double_d: 'Sau điểm cao, hố sau nhân đôi tiền cược.',
+    gloss_pen_t: 'OB / Hazard', gloss_pen_d: 'Ra ngoài biên hoặc xuống nước mất mức phạt.',
+    next_settle: '3. Quyết toán — ai trả cho ai',
+    who_title: 'Ai trả cho ai', who_sub: 'Chuyển đúng như dưới đây là xong.', who_badge: 'Chuyển tối thiểu',
+    leader_tag: 'Hạng 1', leaderboard: 'Bảng xếp hạng',
+    share_sec: 'Chia sẻ thẻ kết quả', share_sec_sub: 'Lưu thẻ 9:16 hoặc 1:1 để gửi nhóm chat.',
+    hcp_easy: 'HCP = số gậy được trừ miễn phí ở hố khó.', rules_net_easy: 'Tính theo điểm net sau khi trừ điểm chấp.',
+    step_scores: '1. Điểm', step_rules: '2. Luật', step_settle: '3. Quyết toán',
+  },
+};
+const ux = key => (UX[app.lang] && UX[app.lang][key]) || UX.en[key] || key;
+const initialsOf = name => {
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '?';
+  if (parts.length >= 2) return ([...parts[0]][0] + [...parts[1]][0]).toUpperCase();
+  return [...parts[0]][0].toUpperCase();
 };
 
 /* ───────────────────────── state ───────────────────────── */
@@ -66,7 +167,7 @@ function freshApp() {
 }
 
 let app = loadApp() || freshApp();
-let ui = { tab: 'round', ratio: 'story', langMenu: false, modal: null };
+let ui = { tab: 'round', ratio: 'story', langMenu: false, modal: null, eventsOpen: null };
 
 function mergeGames(def, saved) {
   if (!saved || typeof saved !== 'object') return def;
@@ -148,7 +249,7 @@ function applyTheme() {
   const dark = app.theme === 'dark' || (app.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   const m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.setAttribute('content', dark ? '#1B1917' : '#FFFCF2');
+  if (m) m.setAttribute('content', dark ? '#0D1310' : '#F5F7F6');
 }
 
 /* ───────────────────────── score/round helpers ───────────────────────── */
@@ -189,6 +290,7 @@ function newRoundSameSettings(players) {
 function startNewRound() {
   archiveCurrent();
   app.round = newRoundSameSettings();
+  ui.eventsOpen = null;
   save(); ui.tab = 'round'; render();
   showToast(t('toast_new_round'));
   window.scrollTo(0, 0);
@@ -232,6 +334,7 @@ function changeHcp(pid, dir) {
 
 function setHole(h) {
   app.round.hole = clamp(h, 1, HOLE_COUNT);
+  ui.eventsOpen = null;
   save(); render();
 }
 function bumpScore(pid, dir) {
@@ -294,7 +397,7 @@ function changeCurrency(code) {
 function resetAllData() {
   try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
   app = freshApp();
-  ui = { tab: 'round', ratio: 'story', langMenu: false, modal: null };
+  ui = { tab: 'round', ratio: 'story', langMenu: false, modal: null, eventsOpen: null };
   setLang(app.lang); applyTheme(); applyLangDom(); save(); render();
   showToast(t('toast_reset'));
 }
@@ -442,19 +545,52 @@ function renderChrome() {
           `<button type="button" role="menuitem" data-action="pick-lang" data-lang="${code}" lang="${LANGS[code].htmlLang}" class="${code === app.lang ? 'active' : ''}">${esc(LANGS[code].label)}${code === app.lang ? ' <span aria-hidden="true">✓</span>' : ''}</button>`).join('')}</div>` : ''}
       </div>
       <button class="pill-btn cur-btn" type="button" data-action="open-settings" aria-label="${esc(t('currency_label'))}">${esc(CURRENCIES[app.currency].label)}</button>
-      <button class="icon-btn gear" type="button" data-action="open-settings" aria-label="${esc(t('settings'))}">${GEAR}</button>
+      <button class="pill-btn gear" type="button" data-action="open-settings" aria-label="${esc(t('settings'))}">${GEAR}</button>
     </div>
   </div>`;
 
   const tabsHtml = TABS.map(x =>
-    `<button type="button" class="tab ${ui.tab === x.id ? 'active' : ''}" data-action="tab" data-tab="${x.id}" aria-current="${ui.tab === x.id ? 'page' : 'false'}"><span class="tab-ic" aria-hidden="true">${x.ico}</span><span>${esc(t(x.key))}</span></button>`).join('');
+    `<button type="button" class="tab ${ui.tab === x.id ? 'active' : ''}" data-action="tab" data-tab="${x.id}" aria-current="${ui.tab === x.id ? 'page' : 'false'}"><span class="tab-ic" aria-hidden="true">${x.ico}</span><span>${esc(ux('tab_' + x.id))}</span></button>`).join('');
   document.getElementById('tabs').innerHTML = tabsHtml;
   document.getElementById('tabbar').innerHTML = tabsHtml;
 }
 
 /* ───────────────────────── render: round tab ───────────────────────── */
-function pill(key, label, on, pid, cls) {
-  return `<button type="button" class="badge-pill ${cls}" data-action="badge" data-pid="${esc(pid)}" data-key="${key}" aria-pressed="${on ? 'true' : 'false'}">${esc(label)}</button>`;
+const EV_KEYS = ['ob', 'hazard', 'birdie', 'eagle', 'nearest', 'longest'];
+
+const HOLE_ILLO = `<svg class="hole-illo" viewBox="0 0 120 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs>
+    <linearGradient id="fpr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FCB7C"/><stop offset="1" stop-color="#2F8B50"/></linearGradient>
+    <linearGradient id="fpf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BE07F"/><stop offset="1" stop-color="#45AE5E"/></linearGradient>
+  </defs>
+  <ellipse cx="60" cy="150" rx="34" ry="6" fill="#0F1B15" opacity=".08"/>
+  <path d="M60 6c17 0 29 14 29 33 0 13-6 22-4 36 2 16 11 26 9 46-2 20-17 37-34 37s-32-17-34-37c-2-20 7-30 9-46 2-14-4-23-4-36C31 20 43 6 60 6Z" fill="url(#fpr)"/>
+  <path d="M66 24c7 4 9 14 5 26-4 12-13 21-9 37 4 14 12 26 7 42-5 14-18 22-23 17-7-5-4-19 2-32 5-12 3-24 2-35-2-14 3-28 7-38 2-7 4-19 9-17Z" fill="url(#fpf)"/>
+  <path d="M42 50h42M39 70h47M37 90h49M39 110h45M42 130h38" stroke="#fff" stroke-opacity=".18" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="68" cy="34" rx="13" ry="10" fill="#A8E889"/>
+  <ellipse cx="43" cy="76" rx="6.5" ry="9" fill="#EBDFB8"/>
+  <ellipse cx="85" cy="106" rx="7.5" ry="10" fill="#EBDFB8"/>
+  <path d="M74 126c8-4 15 2 13 9-2 6-9 11-15 7-5-4-4-12 2-16Z" fill="#5AA9E2"/>
+  <circle cx="38" cy="34" r="6" fill="#2E7D4A"/><circle cx="34" cy="48" r="5" fill="#3A9157"/>
+  <circle cx="84" cy="50" r="6" fill="#2E7D4A"/><circle cx="88" cy="66" r="5" fill="#3A9157"/>
+  <circle cx="31" cy="102" r="6" fill="#2E7D4A"/><circle cx="28" cy="122" r="5" fill="#3A9157"/>
+  <circle cx="90" cy="86" r="4.5" fill="#3A9157"/>
+  <path d="M47 144 L68 36" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 4" opacity=".85"/>
+  <path d="M68 36V16" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M68.6 16l11 4-11 4Z" fill="#F2C14E"/>
+  <circle cx="68" cy="36" r="2.6" fill="#fff"/>
+  <circle cx="48" cy="142" r="2.6" fill="#fff" opacity=".9"/>
+</svg>`;
+
+function activeEvents(sc, par, eff) {
+  const out = [];
+  if (sc.ob) out.push('ob');
+  if (sc.hazard) out.push('hazard');
+  if (eff !== null && eff === par - 1) out.push('birdie');
+  if (eff !== null && eff <= par - 2) out.push('eagle');
+  if (sc.nearest) out.push('nearest');
+  if (sc.longest) out.push('longest');
+  return out;
 }
 
 function renderRound() {
@@ -462,6 +598,8 @@ function renderRound() {
   const h = r.hole;
   const par = r.pars[h - 1];
   const totals = computeTotals(r);
+  const st = computeSettlement(r);
+  const cur = app.currency;
   const completeCount = countComplete(r);
   const showNet = r.games.handicapScoring && r.players.some(p => p.handicap > 0);
 
@@ -472,29 +610,32 @@ function renderRound() {
     dots += `<button type="button" class="hole-dot ${i === h ? 'current' : ''} ${done ? 'done' : any ? 'partial' : ''}" data-action="hole-pick" data-hole="${i}" aria-label="${esc(t('hole_of', { n: i }))}" aria-current="${i === h ? 'true' : 'false'}">${i}</button>`;
   }
 
-  const rows = r.players.map(p => {
+  const rows = r.players.map((p, idx) => {
     const sc = getSc(h, p.id) || { strokes: 0 };
     const recv = receivedOn(r, h, p.id);
     const eff = sc.strokes ? holeEff(r, h, p.id) : null;
-    const birdie = eff !== null && eff === par - 1;
-    const eagle = eff !== null && eff <= par - 2;
+    const active = activeEvents(sc, par, eff);
+    const open = ui.eventsOpen === p.id;
     const netSmall = sc.strokes && showNet && recv > 0 ? `<small>${esc(t('net_n', { n: eff }))}</small>` : '';
+    const evChips = active.map(k => `<button type="button" class="ev-chip ${k}" data-action="badge" data-pid="${esc(p.id)}" data-key="${k}" aria-pressed="true">${esc(t('badge_' + k))}</button>`).join('');
+    const tray = open ? `<div class="ev-tray">${EV_KEYS.map(k => `<button type="button" class="ev-btn ${k}" data-action="badge" data-pid="${esc(p.id)}" data-key="${k}" aria-pressed="${active.includes(k)}">${esc(t('badge_' + k))}</button>`).join('')}</div>` : '';
     return `<div class="prow" data-pid="${esc(p.id)}">
       <div class="prow-main">
-        <div class="pname"><span class="nm">${esc(p.name)}</span>${p.handicap > 0 ? `<span class="hcp-chip">${esc(t('hcp_short'))} ${p.handicap}</span>` : ''}${recv > 0 ? `<span class="recv-chip" title="${esc(t('strokes_received', { n: recv }))}">−${recv}</span>` : ''}</div>
+        <span class="avatar av-${idx % 4}" aria-hidden="true">${esc(initialsOf(p.name))}</span>
+        <div class="pinfo">
+          <div class="pname"><span class="nm">${esc(p.name)}</span></div>
+          <div class="pmeta">${p.handicap > 0 ? `<span class="hcp-chip">${esc(t('hcp_short'))} ${p.handicap}</span>` : ''}${recv > 0 ? `<span class="recv-chip" title="${esc(t('strokes_received', { n: recv }))}">−${recv}</span>` : ''}</div>
+        </div>
         <div class="stepper">
           <button type="button" class="step-btn" data-action="score-minus" data-pid="${esc(p.id)}" aria-label="${esc(t('score_minus'))} ${esc(p.name)}">−</button>
-          <div class="score-val" aria-live="polite">${sc.strokes || '–'}${netSmall}</div>
+          <div class="score-val${sc.strokes ? '' : ' empty'}" aria-live="polite">${sc.strokes || '–'}${netSmall}</div>
           <button type="button" class="step-btn plus" data-action="score-plus" data-pid="${esc(p.id)}" aria-label="${esc(t('score_plus'))} ${esc(p.name)}">+</button>
         </div>
       </div>
-      <div class="badges">
-        ${pill('ob', t('badge_ob'), !!sc.ob, p.id, 'ob')}
-        ${pill('hazard', t('badge_hazard'), !!sc.hazard, p.id, 'hazard')}
-        ${pill('birdie', t('badge_birdie'), birdie, p.id, 'birdie')}
-        ${pill('eagle', t('badge_eagle'), eagle, p.id, 'eagle')}
-        ${pill('nearest', t('badge_nearest'), !!sc.nearest, p.id, 'nearest')}
-        ${pill('longest', t('badge_longest'), !!sc.longest, p.id, 'longest')}
+      <div class="prow-events">
+        <button type="button" class="events-toggle" data-action="events-toggle" data-pid="${esc(p.id)}" aria-expanded="${open}"><span class="plus-glyph" aria-hidden="true">${open ? '−' : '+'}</span> ${esc(ux(open ? 'events_open' : 'events_closed'))}</button>
+        ${open ? '' : evChips}
+        ${tray}
       </div>
     </div>`;
   }).join('');
@@ -545,41 +686,62 @@ function renderRound() {
     return row;
   }).join('');
 
+  const potText = fmtMoney(st.pot.total, cur);
   const view = document.getElementById('view');
   view.innerHTML = `<section class="tab-pane">
-    <div class="card round-head">
-      <div class="rh-left">
-        <div class="eyebrow">${esc(fmtDate(r.date, { weekday: 'short', month: 'short', day: 'numeric' }))}</div>
-        <div class="rh-meta"><span class="rh-stat">${esc(t('holes_scored', { n: completeCount }))}</span><span class="chip ${r.games.handicapScoring ? 'chip-net' : ''}">${esc(t(r.games.handicapScoring ? 'live_net' : 'live_gross'))}</span></div>
+    <div class="hero round-head">
+      <div class="hero-top">
+        <button type="button" class="hero-nav" data-action="hole-prev" aria-label="${esc(t('prev_hole'))}" ${h <= 1 ? 'disabled' : ''}>${ICO.prev}</button>
+        <div class="hero-title">
+          <span class="hero-title-main">${esc(ux('hole_fmt').replace('{n}', String(h)))}</span>
+        </div>
+        <button type="button" class="hero-nav" data-action="hole-next" aria-label="${esc(t('next_hole'))}" ${h >= HOLE_COUNT ? 'disabled' : ''}>${ICO.next}</button>
       </div>
-      <div class="round-actions">
-        <button type="button" class="btn ghost" data-action="open-players">${ICO.users} ${esc(t('players_btn'))}</button>
-        <button type="button" class="btn ghost" data-action="new-round">${ICO.plus} ${esc(t('new_round'))}</button>
+      <div class="hero-under">
+        <div class="hero-meta">
+          <span class="hero-chip">${esc(fmtDate(r.date, { weekday: 'short', month: 'short', day: 'numeric' }))}</span>
+          <span class="rh-stat">${esc(t('holes_scored', { n: completeCount }))}</span>
+          <span class="chip chip-net">${esc(t(r.games.handicapScoring ? 'live_net' : 'live_gross'))}</span>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="hero-icon" data-action="open-players" aria-label="${esc(t('players_btn'))}" title="${esc(t('players_btn'))}">${ICO.users}</button>
+          <button type="button" class="hero-icon" data-action="new-round" aria-label="${esc(t('new_round'))}" title="${esc(t('new_round'))}">${ICO.plus}</button>
+        </div>
       </div>
-    </div>
-
-    <div class="round-grid">
-      <div class="card hole-card">
-        <div class="hole-top">
-          <button type="button" class="icon-btn" data-action="hole-prev" aria-label="${esc(t('prev_hole'))}" ${h <= 1 ? 'disabled' : ''}>${ICO.prev}</button>
-          <div class="hole-title">
-            <div class="eyebrow">${esc(t('hole_of', { n: h }))}</div>
-            <div class="hole-num">${h}</div>
-            <div class="par-seg" role="group" aria-label="${esc(t('par'))}">
-              <span class="par-label">${esc(t('par'))}</span>
+      <div class="hero-body">
+        <div class="hero-left">
+          <div class="par-row">
+            <span class="par-label">${esc(t('par'))}</span>
+            <div class="hero-par" role="group" aria-label="${esc(t('par'))}">
               ${[3, 4, 5].map(n => `<button type="button" class="par-btn ${par === n ? 'active' : ''}" data-action="set-par" data-par="${n}" aria-pressed="${par === n}" aria-label="${esc(t('par_aria', { n }))}">${n}</button>`).join('')}
             </div>
           </div>
-          <button type="button" class="icon-btn" data-action="hole-next" aria-label="${esc(t('next_hole'))}" ${h >= HOLE_COUNT ? 'disabled' : ''}>${ICO.next}</button>
+          <div class="hero-tiles">
+            <div class="tile tile-dark">
+              <span class="tile-ico" aria-hidden="true">${ICO.round}</span>
+              <span class="tile-num">${h}</span>
+              <span class="tile-label">${esc(ux('hole_word'))} ${h} · ${esc(t('par'))} ${par}</span>
+            </div>
+            <div class="tile tile-soft">
+              <span class="tile-ico" aria-hidden="true">${ICO.coin}</span>
+              <span class="tile-num money">${esc(potText)}</span>
+              <span class="tile-label">${esc(t('pot_label'))}</span>
+            </div>
+          </div>
         </div>
-        <div class="hole-dots" role="group" aria-label="${esc(t('hole_of', { n: h }))}">${dots}</div>
-        <div class="players-scores">${rows}</div>
-        <p class="hint">${esc(t('tap_hint'))}</p>
-        ${h < HOLE_COUNT
-          ? `<button type="button" class="btn go next-hole" data-action="hole-next">${esc(t('next_hole'))} →</button>`
-          : `<button type="button" class="btn next-hole" data-action="hole-prev">← ${esc(t('prev_hole'))}</button>`}
+        <div class="hero-illo">${HOLE_ILLO}</div>
       </div>
+      <div class="tip"><span class="tip-label">${esc(ux('tip_label'))}</span><span class="hero-sub">${esc(ux('hero_sub'))}</span></div>
+      <div class="hole-dots" role="group" aria-label="${esc(t('hole_of', { n: h }))}">${dots}</div>
+    </div>
 
+    <div class="round-grid">
+      <div class="side-col">
+        <div class="players-list">${rows}</div>
+        ${h < HOLE_COUNT
+          ? `<button type="button" class="btn go next-hole" data-action="hole-next">${esc(t('next_hole'))} <span class="cta-arrows" aria-hidden="true">››</span></button>`
+          : `<button type="button" class="btn go next-hole" data-action="hole-prev">← ${esc(t('prev_hole'))}</button>`}
+      </div>
       <div class="side-col">
         <div class="card scorecard-card">
           <h2>${esc(t('scorecard_title'))}</h2>
@@ -598,13 +760,14 @@ function renderRound() {
               </table>
             </div>
           </details>
+          <p class="hint">${esc(t('tap_hint'))}</p>
         </div>
       </div>
     </div>
   </section>`;
 }
 
-/* ───────────────────────── render: side games tab ───────────────────────── */
+/* ───────────────────────── render: rules tab ───────────────────────── */
 const GAMES = [
   { key: 'strokeBet', name: 'game_stroke', desc: 'game_stroke_desc', stakeLabel: 'per_stroke', field: 'unit' },
   { key: 'skins', name: 'game_skins', desc: 'game_skins_desc', stakeLabel: 'per_skin', field: 'unit', extra: 'carryover' },
@@ -617,6 +780,14 @@ const GAMES = [
   { key: 'longest', name: 'game_longest', desc: 'game_longest_desc', stakeLabel: 'bonus', field: 'amount' },
 ];
 const TRIGGERS = ['birdie', 'triple', 'onion', 'par3'];
+const GLOSS = [
+  ['gloss_net_t', 'gloss_net_d', ''],
+  ['gloss_hcp_t', 'gloss_hcp_d', 'gold'],
+  ['gloss_skins_t', 'gloss_skins_d', ''],
+  ['gloss_carry_t', 'gloss_carry_d', 'gold'],
+  ['gloss_double_t', 'gloss_double_d', 'coral'],
+  ['gloss_pen_t', 'gloss_pen_d', 'sky'],
+];
 
 function gameRowHtml(def) {
   const g = app.round.games[def.key];
@@ -662,32 +833,57 @@ function gameRowHtml(def) {
 
 function renderGames() {
   const r = app.round;
-  const cur = app.currency;
+  const view = document.getElementById('view');
+  view.innerHTML = `<section class="tab-pane">
+    <div class="games-grid">
+      <div class="side-col">
+        <div class="card rules-intro">
+          <div class="eyebrow">${esc(ux('step_rules'))}</div>
+          <h2>${esc(ux('rules_title'))}</h2>
+          <p class="sub" style="margin-bottom:0">${esc(ux('rules_sub'))}</p>
+          <div class="glossary">${GLOSS.map(([tk, dk, dot]) => `<div class="gloss-item"><div class="gloss-term"><span class="gloss-dot ${dot}" aria-hidden="true"></span>${esc(ux(tk))}</div><div class="gloss-desc">${esc(ux(dk))}</div></div>`).join('')}</div>
+          <div class="rules-net">
+            <div class="gtxt"><div class="gname">${esc(t('handicap_scoring'))}</div><div class="gdesc">${esc(ux('rules_net_easy'))}</div></div>
+            <button type="button" class="switch" role="switch" aria-checked="${r.games.handicapScoring}" data-action="toggle-hcp" aria-label="${esc(t('handicap_scoring'))}"><span></span></button>
+          </div>
+        </div>
+        <button type="button" class="btn go full rules-cta" data-action="goto" data-tab="share">${esc(ux('next_settle'))} <span class="cta-arrows" aria-hidden="true">››</span></button>
+      </div>
+      <div class="side-col">
+        <div class="card games-setup">
+          <h2>${esc(t('games_setup_title'))}</h2>
+          ${GAMES.map(gameRowHtml).join('')}
+          <p class="hint">${esc(t('pot_note'))}</p>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ───────────────────────── render: settle (who pays whom + share card) tab ───────────────────────── */
+function renderShare() {
+  const r = app.round;
+  const vm = buildCardVm();
+  const text = summaryText();
   const st = computeSettlement(r);
+  const totals = computeTotals(r);
+  const cur = app.currency;
   const settled = st.completeHoles > 0;
-  const sorted = [...r.players].sort((a, b) => st.balances[b.id] - st.balances[a.id] || r.players.indexOf(a) - r.players.indexOf(b));
 
-  let settleHtml = '';
+  let whoHtml = '';
+  let boardHtml = '';
   if (!settled) {
-    settleHtml = `<p class="empty">${esc(t('no_scores_yet'))}</p>`;
+    whoHtml = `<p class="empty">${esc(t('no_scores_yet'))}</p>`;
   } else {
-    const balRows = sorted.map((p, i) => {
-      const v = st.balances[p.id];
-      const cls = v > 0 ? 'pos' : v < 0 ? 'neg' : 'zero';
-      return `<div class="bal-row" data-bal="${esc(p.id)}">
-        <span class="bal-rank">${i + 1}</span>
-        <span class="bname">${esc(p.name)}</span>
-        <span class="bamt ${cls}" data-amount="${v}">${esc(fmtMoney(v, cur, { plus: true }))}</span>
-      </div>`;
-    }).join('');
-
+    const sorted = [...r.players].sort((a, b) => st.balances[b.id] - st.balances[a.id] || r.players.indexOf(a) - r.players.indexOf(b));
+    const idxOf = pid => Math.max(0, r.players.findIndex(p => p.id === pid));
     const trRows = st.transfers.length
       ? st.transfers.map(x => `<div class="tr-row" data-from="${esc(x.from)}" data-to="${esc(x.to)}" data-amount="${x.amount}">
-            <span class="from">${esc(nameOf(r, x.from))}</span>
-            <span class="arrow" aria-hidden="true">→</span>
-            <span class="to">${esc(nameOf(r, x.to))}</span>
-            <span class="tamt">${esc(fmtMoney(x.amount, cur))}</span>
-          </div>`).join('')
+          <span class="from">${esc(nameOf(r, x.from))}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+          <span class="to">${esc(nameOf(r, x.to))}</span>
+          <span class="tamt">${esc(fmtMoney(x.amount, cur))}</span>
+        </div>`).join('')
       : `<p class="all-square">${esc(t('all_square'))}</p>`;
 
     const potLine = st.pot.total > 0
@@ -695,6 +891,27 @@ function renderGames() {
           ? t('pot_line', { v: fmtMoney(st.pot.total, cur), winner: nameOf(r, st.pot.winners[0]) })
           : t('pot_split', { v: fmtMoney(st.pot.total, cur), n: st.pot.winners.length }))}</div>`
       : '';
+
+    whoHtml = `<div class="tr-head"><span>${esc(ux('who_badge'))}</span><span class="chip">${esc(t('transfers_count', { n: st.transfers.length }))}</span></div>
+      ${trRows}
+      ${potLine}
+      <div class="balanced" data-zero-sum="${st.zeroSum}"><span aria-hidden="true">✓</span> ${esc(t('balanced', { v: fmtMoney(0, cur) }))} · Σ ${esc(fmtMoney(r.players.reduce((s, p) => s + st.balances[p.id], 0), cur))}</div>`;
+
+    const balRows = sorted.map((p, i) => {
+      const v = st.balances[p.id];
+      const cls = v > 0 ? 'pos' : v < 0 ? 'neg' : 'zero';
+      const tt = totals[p.id];
+      const sub = tt.scored ? `${tt.total} · ${toParText(tt.toPar)}` : '';
+      return `<div class="bal-row ${i === 0 ? 'first' : ''}" data-bal="${esc(p.id)}">
+        <span class="bal-rank">${i + 1}</span>
+        <span class="bal-avatar avatar av-${idxOf(p.id) % 4}" aria-hidden="true">${esc(initialsOf(p.name))}</span>
+        <span class="binfo">
+          <span class="bname">${esc(p.name)}${i === 0 ? ` <span class="lead-tag">${esc(ux('leader_tag'))}</span>` : ''}</span>
+          <span class="bsub">${esc(sub)}</span>
+        </span>
+        <span class="bamt ${cls}" data-amount="${v}">${esc(fmtMoney(v, cur, { plus: true }))}</span>
+      </div>`;
+    }).join('');
 
     const bdDefs = [
       ['strokeBet', 'game_stroke'], ['skins', 'game_skins'], ['ob', 'game_ob'], ['hazard', 'game_hazard'],
@@ -707,53 +924,47 @@ function renderGames() {
       return `<div class="bd-row"><span class="bd-name">${esc(t(label))}</span>${chips.join('')}</div>`;
     }).filter(Boolean).join('');
 
-    settleHtml = `<div class="balances">${balRows}</div>
-      <div class="transfer-block">
-        <h3 class="tr-head"><span>⇄ ${esc(t('transfers_title'))}</span><span class="chip">${esc(t('transfers_count', { n: st.transfers.length }))}</span></h3>
-        ${trRows}
-        ${potLine}
-        <div class="balanced" data-zero-sum="${st.zeroSum}"><span aria-hidden="true">✓</span> ${esc(t('balanced', { v: fmtMoney(0, cur) }))} · Σ ${esc(fmtMoney(r.players.reduce((s, p) => s + st.balances[p.id], 0), cur))}</div>
-      </div>
-      ${bdRows ? `<details class="breakdown"><summary>${esc(t('breakdown_title'))}</summary>${bdRows}</details>` : ''}`;
+    boardHtml = `<div class="card settle-card">
+      <h2>${esc(ux('leaderboard'))}</h2>
+      <div class="balances">${balRows}</div>
+      ${bdRows ? `<details class="breakdown"><summary>${esc(t('breakdown_title'))}</summary>${bdRows}</details>` : ''}
+    </div>`;
   }
 
   const view = document.getElementById('view');
   view.innerHTML = `<section class="tab-pane">
-    <div class="games-grid">
-      <div class="card settle-card">
-        <h2>${esc(t('settlement_title'))}</h2>
-        <p class="sub">${esc(t('games_sub'))}</p>
-        ${settleHtml}
+    <div class="settle-grid">
+      <div class="settle-main">
+        <div class="card who-card">
+          <div class="who-head">
+            <div>
+              <div class="eyebrow">${esc(ux('step_settle'))}</div>
+              <h2 class="who-title">${esc(ux('who_title'))}</h2>
+              <p class="who-sub">${esc(ux('who_sub'))}</p>
+            </div>
+            <span class="who-badge" aria-hidden="true">${ICO.share}</span>
+          </div>
+          ${whoHtml}
+        </div>
+        ${boardHtml}
       </div>
-      <div class="card games-setup">
-        <h2>${esc(t('games_setup_title'))}</h2>
-        ${GAMES.map(gameRowHtml).join('')}
-        <p class="hint">${esc(t('pot_note'))}</p>
-      </div>
-    </div>
-  </section>`;
-}
-
-/* ───────────────────────── render: share tab ───────────────────────── */
-function renderShare() {
-  const vm = buildCardVm();
-  const text = summaryText();
-  const view = document.getElementById('view');
-  view.innerHTML = `<section class="tab-pane">
-    <div class="share-grid">
       <div class="card share-preview-card">
-        <div class="seg share-seg" role="group" aria-label="${esc(t('share_title'))}">
-          <button type="button" data-action="ratio" data-ratio="story" class="${ui.ratio === 'story' ? 'active' : ''}" aria-pressed="${ui.ratio === 'story'}">${esc(t('share_ratio_story'))}</button>
-          <button type="button" data-action="ratio" data-ratio="square" class="${ui.ratio === 'square' ? 'active' : ''}" aria-pressed="${ui.ratio === 'square'}">${esc(t('share_ratio_square'))}</button>
+        <div class="share-head">
+          <div>
+            <h3>${esc(ux('share_sec'))}</h3>
+            <p class="sub" style="margin:2px 0 0">${esc(ux('share_sec_sub'))}</p>
+          </div>
+          <div class="seg share-seg" role="group" aria-label="${esc(t('share_title'))}">
+            <button type="button" data-action="ratio" data-ratio="story" class="${ui.ratio === 'story' ? 'active' : ''}" aria-pressed="${ui.ratio === 'story'}">${esc(t('share_ratio_story'))}</button>
+            <button type="button" data-action="ratio" data-ratio="square" class="${ui.ratio === 'square' ? 'active' : ''}" aria-pressed="${ui.ratio === 'square'}">${esc(t('share_ratio_square'))}</button>
+          </div>
         </div>
         <div class="canvas-wrap ratio-${ui.ratio}"><canvas id="share-canvas" width="1080" height="${ui.ratio === 'square' ? 1080 : 1920}" aria-label="${esc(t('share_title'))}"></canvas></div>
-      </div>
-      <div class="card share-actions">
-        <h2>${esc(t('share_title'))}</h2>
-        <p class="sub">${esc(t('share_note'))}</p>
-        <button type="button" class="btn go" data-action="download-png">${ICO.down} ${esc(t('download_png'))}</button>
-        <button type="button" class="btn" data-action="copy-text">${ICO.copy} ${esc(t('copy_text'))}</button>
-        ${!vm.played ? `<p class="empty">${esc(t('share_empty'))}</p>` : ''}
+        <div class="share-actions">
+          <button type="button" class="btn go" data-action="download-png">${ICO.down} ${esc(t('download_png'))}</button>
+          <button type="button" class="btn ghost" data-action="copy-text">${ICO.copy} ${esc(t('copy_text'))}</button>
+          ${!vm.played ? `<p class="empty">${esc(t('share_empty'))}</p>` : ''}
+        </div>
         <details class="text-preview"><summary>${esc(t('copy_text'))}</summary><pre id="share-text">${esc(text)}</pre></details>
       </div>
     </div>
@@ -852,6 +1063,7 @@ function renderPlayersModal() {
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="players-title">
       <div class="sheet-head"><h2 id="players-title">${esc(t('players_title'))}</h2><button type="button" class="icon-btn sm" data-action="close-modal" aria-label="${esc(t('close'))}">✕</button></div>
       <p class="hint">${esc(t('players_hint'))}</p>
+      <p class="hint" style="margin-top:2px">${esc(ux('hcp_easy'))}</p>
       <div class="plist">${rows}</div>
       ${r.players.length < MAX_PLAYERS ? `<button type="button" class="btn full" data-action="player-add">＋ ${esc(t('add_player'))}</button>` : ''}
       <div class="sheet-grid2">
@@ -919,7 +1131,11 @@ function onClick(e) {
 
   switch (a) {
     case 'tab':
-      ui.tab = d.tab; ui.langMenu = false; render(); window.scrollTo(0, 0); return;
+      ui.tab = d.tab; ui.langMenu = false; ui.eventsOpen = null; render(); window.scrollTo(0, 0); return;
+    case 'goto':
+      ui.tab = ['round', 'games', 'share', 'history'].includes(d.tab) ? d.tab : 'share'; ui.langMenu = false; ui.eventsOpen = null; render(); window.scrollTo(0, 0); return;
+    case 'events-toggle':
+      ui.eventsOpen = ui.eventsOpen === d.pid ? null : d.pid; render(); return;
     case 'lang-toggle':
       ui.langMenu = !ui.langMenu; renderChrome(); return;
     case 'pick-lang':
